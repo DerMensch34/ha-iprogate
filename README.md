@@ -6,6 +6,8 @@ Marketplace в свежих версиях) для личного кабинет
 (открыть шлагбаум) из Home Assistant и видеть **реальные подтверждения,
 которые есть в протоколе кабинета**.
 
+Репозиторий: [DerMensch34/ha-iprogate](https://github.com/DerMensch34/ha-iprogate).
+
 > Интеграция не связана с IproGate. Она использует недокументированный
 > веб-протокол личного кабинета; сервис может изменить его без предупреждения.
 > Условия использования сервиса вам следует проверить самостоятельно.
@@ -61,7 +63,8 @@ Marketplace в свежих версиях) для личного кабинет
 2. В Home Assistant откройте **HACS / Marketplace → ⋮ → Custom repositories**
    (в очень новых версиях пункт добавления стороннего репозитория может
    называться «Add repository» или находиться в меню Marketplace).
-3. Добавьте URL репозитория, категория — **Integration**.
+3. Добавьте URL `https://github.com/DerMensch34/ha-iprogate`, категория —
+   **Integration**.
 4. Найдите **IproGate Barrier**, установите и перезапустите Home Assistant.
 
 ### Установка вручную
@@ -189,18 +192,11 @@ pytest -q
 
 MIT — см. [LICENSE](LICENSE).
 
-## Перед публикацией репозитория
+## Обратная связь
 
-В `custom_components/iprogate/manifest.json` замените `OWNER` в полях
-`codeowners`, `documentation` и `issue_tracker` на ваш GitHub-логин и имя
-репозитория. Например, для `https://github.com/example/ha-iprogate`:
+Ошибки и предложения: [GitHub Issues](https://github.com/DerMensch34/ha-iprogate/issues).
+Перед созданием issue проверьте, что в тексте нет вашего номера телефона,
+кода доступа, ID шлагбаума, HAR-файлов и других персональных данных.
 
-```json
-"codeowners": ["@example"],
-"documentation": "https://github.com/example/ha-iprogate",
-"issue_tracker": "https://github.com/example/ha-iprogate/issues"
-```
-
-Файлы `strings.json` и `translations/*.json` уже подготовлены; брендовые
-изображения в репозиторий не добавлены намеренно (HACS-проверка брендов
-отключена в workflow).
+Брендовые изображения в репозиторий не добавлены намеренно (HACS-проверка
+брендов отключена в workflow).
