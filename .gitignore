@@ -1,0 +1,12 @@
+# local research data (may contain private account information)
+.research/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.har
+*.log
+*.zip
+.env

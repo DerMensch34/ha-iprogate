@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to IproGate",
+        "description": "Enter the phone number and the web access code used to sign in at web-ipro.ru/iprogate. Use the separate web access code from the IproGate app, not an SMS one-time code.",
+        "data": {
+          "phone": "Phone number",
+          "access_code": "Web access code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "IproGate access code expired",
+        "description": "Enter the current web access code for {account}.",
+        "data": {
+          "access_code": "Web access code"
+        }
+      }
+    },
+    "error": {
+      "invalid_phone": "Enter a phone number with a country code, for example +7 900 123-45-67.",
+      "invalid_auth": "The phone number or web access code was rejected.",
+      "account_blocked": "The service reports that web access is blocked for this account.",
+      "no_gates": "Login succeeded, but no supported barrier was found in the account.",
+      "cannot_connect": "Could not connect to IproGate. Check your internet connection and try again.",
+      "unknown": "Unexpected error while checking the account."
+    },
+    "abort": {
+      "already_configured": "This IproGate account is already configured.",
+      "reauth_successful": "IproGate re-authentication was successful.",
+      "unknown": "The IproGate configuration entry could not be found."
+    }
+  },
+  "entity": {
+    "button": {
+      "open_gate": {
+        "name": "Open barrier"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "relay_pulse": {
+        "name": "Open relay pulse (not position)"
+      }
+    },
+    "sensor": {
+      "last_command": {
+        "name": "Last open command"
+      }
+    }
+  }
+}
