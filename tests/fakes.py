@@ -206,6 +206,14 @@ class FakeService:
         if packet.packet_type == TYPE_CONNACK:
             return
 
+    async def drop(self) -> None:
+        """Abruptly close the current WebSocket from the server side."""
+
+        ws = self.ws
+        if ws is not None:
+            ws.closed = True
+            await ws.incoming.put(_FakeMessage(WSMsgType.CLOSE))
+
 
 class FakeWebSocket:
     """The small subset of aiohttp.ClientWebSocketResponse used by the client."""

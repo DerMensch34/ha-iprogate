@@ -134,3 +134,22 @@ async def test_open_after_disconnect_raises_not_connected() -> None:
     assert client.connected is False
     with pytest.raises(IproGateNotConnectedError):
         await client.async_open(DEVICE_ID)
+
+
+async def test_reconnects_and_restores_online_state_after_server_drop() -> None:
+    service = FakeService()
+    client, task = await _start(service)
+    try:
+        await _wait_for(lambda: client.gates[DEVICE_ID].online is not None)
+        assert service.connections == 1
+        await service.drop()
+        await _wait_for(lambda: service.connections >= 2, timeout=4.0)
+        await _wait_for(
+            lambda: client.connected and client.gates[DEVICE_ID].online is True,
+            timeout=4.0,
+        )
+        assert client.startup_error is None
+        logins = [payload for action, payload in service.record if action == "LOGIN"]
+        assert logins == [f"bgag={PHONE}|{ACCESS_CODE}", f"bgag={PHONE}|{ACCESS_CODE}"]
+    finally:
+        await _stop(client, task)
