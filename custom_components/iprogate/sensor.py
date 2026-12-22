@@ -40,6 +40,5 @@ class IproGateLastCommandSensor(IproGateEntity, SensorEntity):
             "last_command_at": gate.last_command_at.isoformat() if gate.last_command_at else None,
             "last_acknowledged_at": gate.last_ack_at.isoformat() if gate.last_ack_at else None,
             "last_error": gate.last_error,
-            "relay_pulse_active": gate.relay_on,
             "protocol_command": "RC3=T",
         }

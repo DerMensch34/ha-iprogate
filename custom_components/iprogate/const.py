@@ -6,7 +6,7 @@ from typing import Final
 
 DOMAIN: Final = "iprogate"
 NAME: Final = "IproGate"
-VERSION: Final = "0.1.0"
+VERSION: Final = "0.1.1"
 
 CONF_PHONE: Final = "phone"
 CONF_ACCESS_CODE: Final = "access_code"

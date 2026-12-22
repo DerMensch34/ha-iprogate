@@ -40,9 +40,6 @@
     "binary_sensor": {
       "online": {
         "name": "Online"
-      },
-      "relay_pulse": {
-        "name": "Open relay pulse (not position)"
       }
     },
     "sensor": {

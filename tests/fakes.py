@@ -214,6 +214,17 @@ class FakeService:
             ws.closed = True
             await ws.incoming.put(_FakeMessage(WSMsgType.CLOSE))
 
+    async def broadcast_foreign_activity(self) -> None:
+        """Send relay and ack broadcasts unrelated to this client's request.
+
+        The device state topic is shared, so relay and acknowledgement frames
+        can be caused by another client pressing the same physical button.
+        """
+
+        assert self.ws is not None
+        for payload in ("R1=1", "R1=0", "RC3=T"):
+            await self._send(self._publish(f"d/{self.device_id}", payload))
+
 
 class FakeWebSocket:
     """The small subset of aiohttp.ClientWebSocketResponse used by the client."""

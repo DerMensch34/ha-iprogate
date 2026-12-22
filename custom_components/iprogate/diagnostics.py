@@ -23,7 +23,6 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: ConfigE
         "gates": [
             {
                 "online": state.online,
-                "relay_pulse_active": state.relay_on,
                 "last_command": state.last_command.value,
                 "last_error_type": state.last_error,
                 "has_command_timestamp": state.last_command_at is not None,

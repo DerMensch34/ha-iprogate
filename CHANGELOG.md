@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.1 — 2026-12-22
+
+- Removed the diagnostic relay-pulse binary sensor. `R1` is broadcast for any
+  request affecting the device, including requests from other clients, so it
+  is not a per-request acknowledgement or an opening counter. The integration
+  now ignores `R1`/`R2` entirely.
+- An unsolicited `RC3=T` state message no longer updates the acknowledgement
+  timestamp. Only the response matching this integration's own pending open
+  command is used.
+- The obsolete `_relay_pulse` entity is removed from the Home Assistant entity
+  registry automatically during setup after upgrading from 0.1.0.
+- Updated documentation and regression tests.
+
 ## 0.1.0 — 2026-12-22
 
 - Initial HACS-compatible custom integration for the IproGate web cabinet.

@@ -52,8 +52,9 @@ async def test_login_pushes_online_and_accepts_open_command() -> None:
         state = client.gates[DEVICE_ID]
         assert state.last_command is CommandStatus.ACKNOWLEDGED
         assert state.last_ack_at is not None
-        await _wait_for(lambda: state.relay_on is False)
-        assert state.relay_on is False
+        await asyncio.sleep(0.05)
+        assert client.gates[DEVICE_ID].last_command is CommandStatus.ACKNOWLEDGED
+        assert not hasattr(client.gates[DEVICE_ID], "relay_on")
         assert service.commands == [f"PH={PHONE},RC3=T"]
         assert f"p/{PHONE}" in service.subscriptions
         assert f"D/{DEVICE_ID}" in service.subscriptions
@@ -62,15 +63,21 @@ async def test_login_pushes_online_and_accepts_open_command() -> None:
         await _stop(client, task)
 
 
-async def test_foreign_device_commands_and_misleading_config_are_not_ack() -> None:
+async def test_initial_configuration_and_foreign_activity_are_not_ack() -> None:
     service = FakeService()
     client, task = await _start(service)
     try:
         await _wait_for(lambda: client.gates[DEVICE_ID].online is not None)
         # The initial RC3=W1/3 value is configuration and must leave the
-        # command state at idle.
-        assert client.gates[DEVICE_ID].last_command is CommandStatus.IDLE
-        assert client.gates[DEVICE_ID].relay_on is None
+        # command state at idle.  R1 and RC3=T broadcasts from somebody
+        # else's request must not be mistaken for our own command or ack.
+        state = client.gates[DEVICE_ID]
+        assert state.last_command is CommandStatus.IDLE
+        assert state.last_ack_at is None
+        await service.broadcast_foreign_activity()
+        await asyncio.sleep(0.05)
+        assert state.last_command is CommandStatus.IDLE
+        assert state.last_ack_at is None
     finally:
         await _stop(client, task)
 

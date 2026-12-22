@@ -144,6 +144,12 @@ RC3=W1/3,RC4=0,RC3n="",RC4n="",Dn="0KjQu9Cw0LPQsdCw0YPQvCDQstGK0LXQt9C0"
   (`type = Шлагбаум-4.0`) the first button is wired to relay 1. After pressing
   Button 1, the device reports `RC3=T`, then `R1=1`, then `R1=0`. `R1` is the
   momentary relay output; it is not a barrier-position sensor.
+- **Important:** field testing after v0.1.0 was installed on Home Assistant
+  2026.12 showed that `R1=1`/`R1=0` events are broadcast for requests from any
+  client of the device, not only for this integration's button press. The
+  device state topic is shared, so `R1` cannot be attributed to a particular
+  user, used as an acknowledgement, or counted as "my openings". Version
+  0.1.1 ignores `R1`/`R2` completely and does not expose a relay entity.
 
 There is **no** field in the login response, state message, or topic schema
 that reports the physical position of the boom. The cabinet's success dialog
@@ -162,7 +168,9 @@ PH=<user_id>,RC3=T
 The web client uses the same topic for state queries and other settings; only
 `RC3=T` is used here. Broker receipt is a PUBACK with the packet id of the
 outgoing PUBLISH. Device acknowledgement is a separate PUBLISH on
-`d/<device_id>` with payload `RC3=T`.
+`d/<device_id>` with payload `RC3=T`. Because the state topic is shared, the
+integration accepts `RC3=T` only while it has a matching pending command of
+its own. Unsolicited `RC3=T` and all `R1`/`R2` messages are ignored.
 
 ### Timings from the live verification
 
@@ -174,8 +182,10 @@ One real verification through this repository's client produced:
 - `R1=0` arrived about 2.94 s after the acknowledgement.
 
 The web client's recorded run showed the same sequence (`RC3=T` → `R1=1` →
-`R1=0`, with the relay active for about 3.7 s). The exact pulse duration is
-device configuration and must not be treated as a fixed open time.
+`R1=0`, with the relay active for about 3.7 s). These timings only describe the
+observed test; they do not make `R1` attributable to this integration. The
+exact pulse duration is device configuration and must not be treated as a
+fixed open time.
 
 ## Reconnect behaviour
 
@@ -196,13 +206,14 @@ keeps its MQTT keep-alive running.
 |---|---|
 | `button.*_open_barrier` press | PUBLISH `a/<id>` `PH=<user_id>,RC3=T`, await `d/<id>` `RC3=T`, max 15 s |
 | `binary_sensor.*_online` | `D/<id>` payload `1`/`0` |
-| `binary_sensor.*_relay_pulse` | `R1` from `d/<id>`; diagnostic only |
 | `sensor.*_last_open_command` | `idle` → `sending` → `acknowledged` / `timeout` / `failed` |
 
 KNOWN GAPS / cautions:
 
 - Only Button 1 (`RC3=T`) is exposed.
 - No physical-position feedback exists to expose.
+- `R1`/`R2` are global broadcasts, not per-request feedback; no relay entity
+  or opening counter is exposed.
 - The protocol is reverse engineered and unversioned; fields or endpoints may
   change.
 - The shared broker credentials and obfuscation are not a substitute for

@@ -96,8 +96,6 @@ class GateState:
 
     info: GateInfo
     online: bool | None = None
-    relay_on: bool | None = None
-    relay_changed_at: datetime | None = None
     last_command: CommandStatus = CommandStatus.IDLE
     last_command_at: datetime | None = None
     last_ack_at: datetime | None = None
@@ -266,7 +264,6 @@ class IproGateClient:
     def _set_all_offline(self) -> None:
         for state in self._states.values():
             state.online = None
-            state.relay_on = None
 
     def _fail_pending(self, err: Exception) -> None:
         pending = list(self._pending.items())
@@ -499,20 +496,19 @@ class IproGateClient:
                 return
             fields = parse_state_payload(message.payload)
             state.last_seen_at = now
-            if "R1" in fields:
-                state.relay_on = fields["R1"] == "1"
-                state.relay_changed_at = now
-                changed = True
             ack = fields.get("RC3")
             if ack == "T":
-                state.last_ack_at = now
                 pending = self._pending.pop(device_id, None)
                 if pending is not None and not pending.future.done():
+                    state.last_ack_at = now
                     state.last_command = CommandStatus.ACKNOWLEDGED
                     state.last_error = None
                     pending.future.set_result(None)
                     changed = True
-            # RC3=W1/3 etc. are configuration values, not a successful open.
+            # R1/R2 are broadcasts for every request on the device (including
+            # other users), so they are intentionally ignored.  RC3=T is only
+            # an acknowledgement when this client has a matching pending
+            # command; RC3=W1/3 etc. are configuration values.
         if changed:
             self._notify()
 
