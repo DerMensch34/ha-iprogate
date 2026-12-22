@@ -8,7 +8,7 @@ from iprogate import api
 from iprogate.api import CommandStatus, IproGateClient, IproGateNotConnectedError, IproGateTimeoutError
 from iprogate.protocol import AuthenticationRejected
 
-from tests.fakes import ACCESS_CODE, DEVICE_ID, PHONE, FakeService, FakeSession
+from .fakes import ACCESS_CODE, DEVICE_ID, PHONE, FakeService, FakeSession
 
 
 async def _start(service: FakeService):

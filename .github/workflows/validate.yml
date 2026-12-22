@@ -30,4 +30,4 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Hassfest
-        uses: home-assistant/hassfest@master
+        uses: home-assistant/actions/hassfest@master

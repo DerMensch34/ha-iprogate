@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from iprogate import protocol
 
-from tests.fakes import DEVICE_ID, PHONE, make_login_payload, vendor_b64
+from .fakes import DEVICE_ID, PHONE, make_login_payload, vendor_b64
 
 
 def test_normalize_phone() -> None:

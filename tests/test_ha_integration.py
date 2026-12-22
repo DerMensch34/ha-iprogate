@@ -21,7 +21,7 @@ from homeassistant.core import HomeAssistant  # noqa: E402
 from homeassistant.helpers import entity_registry as er  # noqa: E402
 from pytest_homeassistant_custom_component.common import MockConfigEntry  # noqa: E402
 
-from tests.fakes import ACCESS_CODE, PHONE, FakeService, FakeSession  # noqa: E402
+from .fakes import ACCESS_CODE, PHONE, FakeService, FakeSession  # noqa: E402
 
 DOMAIN = "iprogate"
 _COMPONENT_PATH = str(Path(__file__).resolve().parents[1] / "custom_components")

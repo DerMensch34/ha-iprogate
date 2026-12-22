@@ -17,7 +17,7 @@ from homeassistant.core import HomeAssistant  # noqa: E402
 from homeassistant.data_entry_flow import FlowResultType  # noqa: E402
 from pytest_homeassistant_custom_component.common import MockConfigEntry  # noqa: E402
 
-from tests.fakes import ACCESS_CODE, PHONE, FakeService, FakeSession  # noqa: E402
+from .fakes import ACCESS_CODE, PHONE, FakeService, FakeSession  # noqa: E402
 
 DOMAIN = "iprogate"
 
